@@ -81,6 +81,12 @@ class SubjectDetailsSettingsViewController: SettingsTableViewController, TKMView
     }
 
     model.add(SwitchModelItem(style: .subtitle,
+                              title: "Show Hán Việt and Vietnamese meanings",
+                              subtitle: "Data from the Mazii dictionary. Words it doesn't include are looked up online on mazii.net",
+                              on: Settings.maziiIntegration,
+                              switchHandler: maziiIntegrationChanged))
+
+    model.add(SwitchModelItem(style: .subtitle,
                               title: "Show prior level graph until fully completed",
                               subtitle: "When you finish the kanji for a given level, keep showing that level's completion graph until all radicals, kanji, and vocabulary have gotten to Guru or higher",
                               on: Settings.showPreviousLevelGraph,
@@ -109,6 +115,10 @@ class SubjectDetailsSettingsViewController: SettingsTableViewController, TKMView
 
   private func showRadicalMnemonicChanged(_ switchView: UISwitch) {
     Settings.showRadicalMnemonic = switchView.isOn
+  }
+
+  private func maziiIntegrationChanged(_ switchView: UISwitch) {
+    Settings.maziiIntegration = switchView.isOn
   }
 
   private func showOldMnemonicSwitchChanged(_ switchView: UISwitch) {

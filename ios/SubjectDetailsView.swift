@@ -166,6 +166,10 @@ class SubjectDetailsView: UITableView, SubjectChipDelegate {
   private var studyMaterialsChanged = false
   private var synonymSection: Int?
 
+  // Arguments of the last update(), to redo it once Mazii answers.
+  private var lastUpdate: (subject: TKMSubject, assignment: TKMAssignment?, task: ReviewItem?,
+                           alwaysShowLevel: Bool)?
+
   // Items that are hidden, and will be shown when the Show All button is pressed.
   private var hiddenIndexPaths = [IndexPath]()
 
@@ -444,6 +448,53 @@ class SubjectDetailsView: UITableView, SubjectChipDelegate {
 
     model.add(section: title)
     model.add(item)
+  }
+
+  private func addMazii(_ subject: TKMSubject, toModel model: MutableTableModel) {
+    let mazii = MaziiClient.shared
+    // A kanji is only trusted on an exact match, so no reading for it.
+    let reading = subject.hasVocabulary ? subject.primaryReadings.first?.reading ?? "" : ""
+    let lookup = mazii.lookup(word: subject.japanese, reading: reading,
+                              isKanjiSubject: subject.hasKanji,
+                              online: services.reachability.isReachable(),
+                              catalogue: { [lcc = services.localCachingClient!] in
+                                lcc.getAllSubjects().map(\.japanese)
+                              }) { [weak self] in
+      guard let self = self, let last = self.lastUpdate, last.subject.id == subject.id,
+            !self.studyMaterialsChanged else {
+        return
+      }
+      self.update(withSubject: last.subject, studyMaterials: self.studyMaterials,
+                  assignment: last.assignment, task: last.task,
+                  alwaysShowLevel: last.alwaysShowLevel)
+    }
+
+    var entry: MaziiEntry?
+    switch lookup {
+    case .pending: return
+    case .notFound: break
+    case let .found(found): entry = found
+    }
+    var lines = [String]()
+    if let entry = entry {
+      lines.append(subject.hasKanji ? entry.han : [entry.han, entry.reading, entry.mean]
+        .filter { !$0.isEmpty }.joined(separator: " · "))
+    }
+    if subject.hasVocabulary {
+      for (kanji, han) in mazii.kanjiBreakdown(word: subject.japanese, han: entry?.han) {
+        lines.append("\(kanji) - \(han)")
+      }
+    }
+    if lines.isEmpty {
+      return
+    }
+
+    model.add(section: "Mazii")
+    for line in lines {
+      model.add(AttributedModelItem(text: attrString(line, attrs: [
+        .font: UIFont.systemFont(ofSize: kFontSize),
+      ])))
+    }
   }
 
   private func addSimilarKanji(_ subject: TKMSubject, toModel model: MutableTableModel) {
@@ -732,6 +783,7 @@ class SubjectDetailsView: UITableView, SubjectChipDelegate {
 
     let model = MutableTableModel(tableView: self, delegate: tableDelegate), isReview = task != nil
     model.useSectionHeaderHeightFromView = true
+    lastUpdate = (subject, assignment, task, alwaysShowLevel)
 
     readingItem = nil
     studyMaterialsChanged = false
@@ -794,6 +846,9 @@ class SubjectDetailsView: UITableView, SubjectChipDelegate {
       let readings = addReadings(subject, studyMaterials: studyMaterials, toModel: model)
 
       addComponents(subject, title: "Radicals", toModel: model)
+      if Settings.maziiIntegration, meaningShown, readingShown {
+        addMazii(subject, toModel: model)
+      }
 
       let meaningExplanation = addExplanation(model: model, title: "Meaning Explanation",
                                               text: subject.kanji.meaningMnemonic,
@@ -828,6 +883,9 @@ class SubjectDetailsView: UITableView, SubjectChipDelegate {
       let readings = addReadings(subject, studyMaterials: studyMaterials, toModel: model)
 
       addComponents(subject, title: "Kanji", toModel: model)
+      if Settings.maziiIntegration, meaningShown, readingShown {
+        addMazii(subject, toModel: model)
+      }
 
       let meaningExplanation = addExplanation(model: model, title: "Meaning Explanation",
                                               text: subject.vocabulary.meaningExplanation,

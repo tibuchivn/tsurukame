@@ -15,3 +15,5 @@
 /workspace
 /ios/gc_keys.json
 /word_frequency/cache/
+# Built by ios/scripts/build-hanviet.mjs from Mazii data; not redistributed.
+/ios/Resources/hanviet.tsv.deflate

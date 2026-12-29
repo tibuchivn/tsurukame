@@ -196,6 +196,9 @@
 		9A9940152F00000100000015 /* LessonPickerGridLayoutTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A9940122F00000100000012 /* LessonPickerGridLayoutTest.swift */; };
 		9A9940242F00000100000024 /* FontLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBE4E32D2172576B003A200E /* FontLoader.swift */; };
 		9A9940252F00000100000025 /* SystemFontDownloadErrorTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A9940222F00000100000022 /* SystemFontDownloadErrorTest.swift */; };
+		9A9940332F00000100000033 /* MaziiClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A9940312F00000100000031 /* MaziiClient.swift */; };
+		9A9940342F00000100000034 /* MaziiClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A9940312F00000100000031 /* MaziiClient.swift */; };
+		9A9940352F00000100000035 /* MaziiClientTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A9940322F00000100000032 /* MaziiClientTest.swift */; };
 		A1B2C3D42F010002006A31FB /* MainSplitViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D42F010001006A31FB /* MainSplitViewController.swift */; };
 		A1B2C3D42F010004006A31FB /* MacToolbarCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D42F010003006A31FB /* MacToolbarCoordinator.swift */; };
 		A1D47E022F00000100000001 /* DateProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1D47E012F00000100000001 /* DateProvider.swift */; };
@@ -519,6 +522,8 @@
 		9A9940112F00000100000011 /* LessonPickerGridLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonPickerGridLayout.swift; sourceTree = "<group>"; };
 		9A9940122F00000100000012 /* LessonPickerGridLayoutTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonPickerGridLayoutTest.swift; sourceTree = "<group>"; };
 		9A9940222F00000100000022 /* SystemFontDownloadErrorTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemFontDownloadErrorTest.swift; sourceTree = "<group>"; };
+		9A9940312F00000100000031 /* MaziiClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaziiClient.swift; sourceTree = "<group>"; };
+		9A9940322F00000100000032 /* MaziiClientTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaziiClientTest.swift; sourceTree = "<group>"; };
 		9CFD97ACE7ABC2C904715D83 /* Pods-Tsurukame-Tsurukame Complication Extension.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Tsurukame-Tsurukame Complication Extension.debug.xcconfig"; path = "Target Support Files/Pods-Tsurukame-Tsurukame Complication Extension/Pods-Tsurukame-Tsurukame Complication Extension.debug.xcconfig"; sourceTree = "<group>"; };
 		A1B2C3D42F010001006A31FB /* MainSplitViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainSplitViewController.swift; sourceTree = "<group>"; };
 		A1B2C3D42F010003006A31FB /* MacToolbarCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacToolbarCoordinator.swift; sourceTree = "<group>"; };
@@ -731,6 +736,7 @@
 				972170892DBAF247001DFFED /* SubjectsExcludedViewController.swift */,
 				631CAD62234AD5FC008CEA73 /* AnswerChecker.swift */,
 				9A9940012F00000100000001 /* VocabularyReadingFilter.swift */,
+				9A9940312F00000100000031 /* MaziiClient.swift */,
 				9A9940112F00000100000011 /* LessonPickerGridLayout.swift */,
 				C904455C2395DBAE001BC48B /* AnswerTextField.swift */,
 				638A5C4D25A471F9001A7AEE /* AppDelegate.swift */,
@@ -945,6 +951,7 @@
 				A1D47E032F00000100000001 /* DateProviderAndFakeClientTest.swift */,
 				791B8B602D659106000C8142 /* RecentMistakesTest.swift */,
 				9A9940022F00000100000002 /* VocabularyReadingFilterTest.swift */,
+				9A9940322F00000100000032 /* MaziiClientTest.swift */,
 				9A9940122F00000100000012 /* LessonPickerGridLayoutTest.swift */,
 				9A9940222F00000100000022 /* SystemFontDownloadErrorTest.swift */,
 				63E9A8E621199C8500418CE1 /* Info.plist */,
@@ -1047,6 +1054,7 @@
 				630FD60F1FC45BDF00D21C1F /* Sources */,
 				630FD6101FC45BDF00D21C1F /* Frameworks */,
 				630FD6111FC45BDF00D21C1F /* Resources */,
+				9A9940362F00000100000036 /* Copy Han Viet Dictionary */,
 				C90846C9237F1C790068A272 /* Embed Watch Content */,
 				5FF88F6A756748CA952B1754 /* Embed Review Live Activity */,
 				5910F87849FA2C6E94C8804A /* [CP] Copy Pods Resources */,
@@ -1538,6 +1546,25 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
+		9A9940362F00000100000036 /* Copy Han Viet Dictionary */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Copy Han Viet Dictionary";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Optional offline Han Viet dictionary from scripts/build-hanviet.mjs; the app works without it.\nSRC=\"$SRCROOT/Resources/hanviet.tsv.deflate\"\nDST=\"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/hanviet.tsv.deflate\"\nif [ -f \"$SRC\" ]; then\n  cp -p \"$SRC\" \"$DST\"\nelse\n  rm -f \"$DST\"\nfi\n";
+		};
 		AC9F4EB6C45321235EDA9EDE /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -1616,6 +1643,7 @@
 				633AFAE62352B6F2004F732F /* VocabularyHighlighter.swift in Sources */,
 				631CAD63234AD5FC008CEA73 /* AnswerChecker.swift in Sources */,
 				9A9940032F00000100000003 /* VocabularyReadingFilter.swift in Sources */,
+				9A9940332F00000100000033 /* MaziiClient.swift in Sources */,
 				9A9940132F00000100000013 /* LessonPickerGridLayout.swift in Sources */,
 				63C74C6825C96088004F6C99 /* SubjectChip.swift in Sources */,
 				63358E9E273664F50013A2AC /* BasicModelItem.swift in Sources */,
@@ -1770,6 +1798,8 @@
 				631CAD68234AFAA5008CEA73 /* AnswerChecker.swift in Sources */,
 				9A9940042F00000100000004 /* VocabularyReadingFilter.swift in Sources */,
 				9A9940052F00000100000005 /* VocabularyReadingFilterTest.swift in Sources */,
+				9A9940342F00000100000034 /* MaziiClient.swift in Sources */,
+				9A9940352F00000100000035 /* MaziiClientTest.swift in Sources */,
 				9A9940142F00000100000014 /* LessonPickerGridLayout.swift in Sources */,
 				9A9940152F00000100000015 /* LessonPickerGridLayoutTest.swift in Sources */,
 				9A9940242F00000100000024 /* FontLoader.swift in Sources */,
