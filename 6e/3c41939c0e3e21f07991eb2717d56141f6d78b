@@ -1,0 +1,48 @@
+.gitignore
+  s_4dd55760939806::t_afcb7e29d524c4 18-19
+ios/SubjectDetailsSettingsViewController.swift
+  s_4dd55760939806::t_62d2c0273b41a9 84-88,120-121
+  s_4dd55760939806::t_86dfd8a2542a1d 83
+  s_4dd55760939806::t_2acc22160bec4b 122-123
+ios/scripts/build-hanviet.mjs
+  s_4dd55760939806::t_c05fdea5fcd579 1-169
+ios/SubjectDetailsView.swift
+  s_4dd55760939806::t_041c713fe5430e 453-499
+  s_4dd55760939806::t_db5267c8412e1a 169-172,786,849-851,886-888
+ios/Tests/MaziiClientTest.swift
+  s_4dd55760939806::t_0563e354f9f0ef 1-148
+ios/Tsurukame.xcodeproj/project.pbxproj
+  s_ae94df5f8bb1a6::t_accff6222d61c4 199-201,525-526,739,954,1057,1549-1565
+  s_ae94df5f8bb1a6::t_57bb9c4a2ff3f6 1566-1567
+  s_ae94df5f8bb1a6::t_1aa6e179a8620e 1646,1801-1802
+ios/Settings.swift
+  s_4dd55760939806::t_7e2ba29aa8b735 236
+ios/MaziiClient.swift
+  s_4dd55760939806::t_b15d0735156a0d 1-80,85-90,94,96-300,304-340
+  s_4dd55760939806::t_c36be3b5ef2f84 81-84,91-93,95
+  s_4dd55760939806::t_c173ba92313ba7 301-303
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "6e3c41939c0e3e21f07991eb2717d56141f6d78b",
+  "prompts": {},
+  "sessions": {
+    "s_4dd55760939806": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "64a61ae1-83c2-47ec-b5fd-121348ac85aa",
+        "model": "unknown"
+      },
+      "human_author": "Tung Tram <ttram@webmd.net>"
+    },
+    "s_ae94df5f8bb1a6": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "0983b8de-ff3f-4239-94a5-fb577b331860",
+        "model": "claude-sonnet-5.5"
+      },
+      "human_author": "Tung Tram <ttram@webmd.net>"
+    }
+  }
+}
