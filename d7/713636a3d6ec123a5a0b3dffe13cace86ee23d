@@ -1,0 +1,24 @@
+ios/Complication/Info.plist
+  s_ae94df5f8bb1a6::t_e1b07a1cf36d4f 29
+ios/Tsurukame.xcodeproj/project.pbxproj
+  s_ae94df5f8bb1a6::t_accff6222d61c4 356,729,1913-1915,1920,2064-2065,2069,2083,2085,2102-2103,2107,2120,2122
+  s_ae94df5f8bb1a6::t_87fa84ac25d71f 2307-2309,2314,2389-2390,2392,2398,2416-2417,2419,2424,2441-2442,2444,2454,2472-2473,2475,2484
+ios/ComplicationExtension/Info.plist
+  s_ae94df5f8bb1a6::t_ee932adb35b030 44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "d7713636a3d6ec123a5a0b3dffe13cace86ee23d",
+  "prompts": {},
+  "sessions": {
+    "s_ae94df5f8bb1a6": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "0983b8de-ff3f-4239-94a5-fb577b331860",
+        "model": "claude-sonnet-5.5"
+      },
+      "human_author": "Tung Tram <ttram@webmd.net>"
+    }
+  }
+}
