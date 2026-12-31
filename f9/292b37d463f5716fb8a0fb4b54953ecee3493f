@@ -1,0 +1,33 @@
+.cursor/skills/verify-tsurukame/SKILL.md
+  s_7aee2f82fc994a::t_2eea12dcc111a7 1-55
+.cursor/skills/verify-tsurukame/features/reviews-lessons.md
+  s_7aee2f82fc994a::t_13ca0d4675babc 1-19
+.cursor/skills/verify-tsurukame/features/search.md
+  s_7aee2f82fc994a::t_712b9d04d4e9ac 1-23
+.cursor/skills/verify-tsurukame/scripts/verify.sh
+  s_7aee2f82fc994a::t_d599bb58a8387a 45-47
+  s_7aee2f82fc994a::t_a26ffad5ffb933 3-8,42,44,49-82
+  s_7aee2f82fc994a::t_d9730b0383c25f 1-2,9-41,43,48,83-87
+.cursor/skills/verify-tsurukame/features/dashboard.md
+  s_7aee2f82fc994a::t_98c63046d672ed 1-25
+.cursor/skills/verify-tsurukame/features/README.md
+  s_7aee2f82fc994a::t_3ebcd8855df73f 1-10
+.cursor/skills/verify-tsurukame/features/subject-details.md
+  s_7aee2f82fc994a::t_8dd45fd70ca3c2 1-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "f9292b37d463f5716fb8a0fb4b54953ecee3493f",
+  "prompts": {},
+  "sessions": {
+    "s_7aee2f82fc994a": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "2a1a7835-5fa7-44b1-ba5a-60e856aa7c5d",
+        "model": "claude-sonnet-5.5"
+      },
+      "human_author": "Tung Tram <ttram@webmd.net>"
+    }
+  }
+}
