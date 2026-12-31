@@ -5,7 +5,7 @@ description: Build, launch and drive the real Tsurukame iOS app (WaniKani client
 
 # Verify Tsurukame (iOS, Simulator)
 
-Surface: a native iOS app (Swift/UIKit, workspace `ios/Tsurukame.xcworkspace`, scheme `Tsurukame`, bundle id `com.tungtram.wanikani`, URL scheme `tsurukame://`). Everything goes through one helper, `scripts/verify.sh` (run from the repo root; all paths below are relative to `.cursor/skills/verify-tsurukame/`).
+Surface: a native iOS app (Swift/UIKit, workspace `ios/Tsurukame.xcworkspace`, scheme `Tsurukame`, bundle id `com.tungtram.wanikani`, URL scheme `tsurukame://`). Everything goes through one helper, `scripts/verify.sh` (run from the repo root; all paths below are relative to `.github/skills/verify-tsurukame/`).
 
 Other harness in the repo: `ios/scripts/snapshot-tests.sh` renders screens with a fake client (offline, deterministic). Use it for pixel regressions; use this skill when you need the real app, real data or real navigation.
 
@@ -15,7 +15,7 @@ Other harness in the repo: `ios/scripts/snapshot-tests.sh` renders screens with 
 
 ## Launch
 ```
-.cursor/skills/verify-tsurukame/scripts/verify.sh up            # or: up "iPhone 18 Pro"
+.github/skills/verify-tsurukame/scripts/verify.sh up            # or: up "iPhone 18 Pro"
 ```
 Builds with `CODE_SIGNING_ALLOWED=NO` into `.build/verify-tsurukame/DerivedData` (about 3-5 min cold; log in `.build/verify-tsurukame/build.log`), **clones** the source sim as `tsurukame-verify` (so the original sim and its session are untouched; the source is shut down first), installs and launches. Ready = `shot` shows the dashboard with the user name, review/lesson counts and upcoming-reviews graph (takes ~10 s after launch while it syncs). If you see the login screen instead, the source sim wasn't logged in.
 
